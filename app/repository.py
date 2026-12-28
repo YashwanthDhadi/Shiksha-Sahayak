@@ -3,10 +3,18 @@ import json
 from pathlib import Path
 import re
 from typing import Any, Literal, Optional
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from app.config import settings
 from app.schemas import ConfirmReportRequest, SavedReport, TeacherProfile
+
+
+def _is_uuid(value: str) -> bool:
+    try:
+        UUID(str(value))
+        return True
+    except (ValueError, TypeError, AttributeError):
+        return False
 
 
 def _now_iso() -> str:
@@ -40,12 +48,17 @@ class ReportRepository:
                 settings.SUPABASE_URL,
                 settings.SUPABASE_SERVICE_ROLE_KEY,
             )
-        else:
-            self._local_dir.mkdir(parents=True, exist_ok=True)
-            self._teachers_file = self._local_dir / "teachers.json"
-            self._reports_file = self._local_dir / "reports.json"
-            self._uploads_dir = self._local_dir / "uploads"
-            self._uploads_dir.mkdir(parents=True, exist_ok=True)
+
+        # Always prepare local paths so non-UUID demo sessions (e.g. "demo-priya")
+        # work smoothly even when Supabase cloud mode is active.
+        self._local_dir.mkdir(parents=True, exist_ok=True)
+        self._teachers_file = self._local_dir / "teachers.json"
+        self._reports_file = self._local_dir / "reports.json"
+        self._uploads_dir = self._local_dir / "uploads"
+        self._uploads_dir.mkdir(parents=True, exist_ok=True)
+
+    def _use_supabase(self, teacher_id: str) -> bool:
+        return self._mode == "supabase" and self._supabase is not None and _is_uuid(teacher_id)
 
     @property
     def storage_mode(self) -> Literal["supabase", "local"]:
@@ -62,7 +75,7 @@ class ReportRepository:
             json.dump(data, f, indent=2, ensure_ascii=False)
 
     def get_profile(self, teacher_id: str) -> TeacherProfile:
-        if self._mode == "supabase":
+        if self._use_supabase(teacher_id):
             res = (
                 self._supabase.table("teachers")
                 .select("*")
@@ -85,7 +98,7 @@ class ReportRepository:
         return TeacherProfile(id=teacher_id)
 
     def upsert_profile(self, profile: TeacherProfile) -> TeacherProfile:
-        if self._mode == "supabase":
+        if self._use_supabase(profile.id):
             payload = profile.model_dump()
             res = self._supabase.table("teachers").upsert(payload).execute()
             if res.data:
@@ -108,7 +121,7 @@ class ReportRepository:
         safe_name = _safe_filename(filename)
         storage_path = f"{teacher_id}/{stamp}_{uuid4().hex[:8]}_{safe_name}"
 
-        if self._mode == "supabase":
+        if self._use_supabase(teacher_id):
             self._supabase.storage.from_("uploads").upload(
                 path=storage_path,
                 file=content,
@@ -136,7 +149,18 @@ class ReportRepository:
             created_at=now,
         )
 
-        if self._mode == "supabase":
+        if self._use_supabase(req.teacher_id):
+            # Ensure the teacher profile row exists before inserting into reports
+            # so foreign-key constraint public.reports.teacher_id -> public.teachers.id holds.
+            existing = (
+                self._supabase.table("teachers")
+                .select("id")
+                .eq("id", req.teacher_id)
+                .limit(1)
+                .execute()
+            )
+            if not existing.data:
+                self.upsert_profile(TeacherProfile(id=req.teacher_id))
             row = report.model_dump()
             res = self._supabase.table("reports").insert(row).execute()
             if res.data:
@@ -149,7 +173,7 @@ class ReportRepository:
         return report
 
     def list_reports(self, teacher_id: str, limit: int = 50) -> list[SavedReport]:
-        if self._mode == "supabase":
+        if self._use_supabase(teacher_id):
             res = (
                 self._supabase.table("reports")
                 .select("*")

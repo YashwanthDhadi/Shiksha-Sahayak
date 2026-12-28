@@ -150,3 +150,11 @@ def test_supported_language_preferences_and_normalization(tmp_path: Path):
             assert res.json()["language_preference"] == expected
     finally:
         app.dependency_overrides.clear()
+
+
+def test_uuid_helper_routes_demo_ids_safely():
+    from app.repository import _is_uuid
+
+    assert _is_uuid("demo-priya") is False
+    assert _is_uuid("teacher-local") is False
+    assert _is_uuid("550e8400-e29b-41d4-a716-446655440000") is True
