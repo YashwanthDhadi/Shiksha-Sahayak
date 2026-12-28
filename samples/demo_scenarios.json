@@ -1,0 +1,282 @@
+{
+  "version": "1.0",
+  "default_teacher_profile": {
+    "id": "demo-priya",
+    "full_name": "Priya Sharma",
+    "school_name": "GPS Rampur",
+    "school_udise_code": "09240105402",
+    "class_assigned": "Class 4 & 5",
+    "roll_strength": 40,
+    "mdm_toll_free_number": "15544",
+    "language_preference": "en"
+  },
+  "scenarios": [
+    {
+      "id": "clean_register",
+      "title": "Clean Attendance Register (Photo)",
+      "description": "Reconciled multigrade attendance and Mid-Day Meal register for GPS Rampur (Class 4 & 5). Present (38) + Absent (2) matches enrolled roll strength (40), Boys (20) + Girls (18) matches Present (38), and MDM count (38) is within present count.",
+      "input_type": "photo",
+      "sample_image": "samples/register_clean.png",
+      "sample_text_input": "",
+      "teacher_profile": {
+        "id": "demo-priya",
+        "full_name": "Priya Sharma",
+        "school_name": "GPS Rampur",
+        "school_udise_code": "09240105402",
+        "class_assigned": "Class 4 & 5",
+        "roll_strength": 40,
+        "mdm_toll_free_number": "15544",
+        "language_preference": "en"
+      },
+      "recent_reports": [],
+      "extracted": {
+        "report_date": "2026-12-28",
+        "class_name": "Class 4 & 5",
+        "total_present": 38,
+        "total_absent": 2,
+        "boys_present": 20,
+        "girls_present": 18,
+        "mid_day_meal_count": 38,
+        "class_breakdown": [
+          {
+            "class_name": "Class 4",
+            "present": 19,
+            "absent": 1,
+            "meal_count": 19
+          },
+          {
+            "class_name": "Class 5",
+            "present": 19,
+            "absent": 1,
+            "meal_count": 19
+          }
+        ],
+        "absent_students": [
+          {
+            "name": "Ramesh",
+            "class_name": "Class 4",
+            "reason": "Fever"
+          },
+          {
+            "name": "Sunita",
+            "class_name": "Class 5",
+            "reason": "Fever"
+          }
+        ],
+        "suggested_discrepancy_note": "",
+        "notes": "Clean register reconciled against roll strength 40. Ramesh and Sunita absent with fever."
+      },
+      "expected_flag_codes": []
+    },
+    {
+      "id": "register_mismatch",
+      "title": "Deliberate Roll & Meal Mismatch Register (Photo)",
+      "description": "Demonstrates Shiksha Sahayak's deterministic guardrails: Present (36) + Absent (3) = 39 does not match enrolled roll strength (40), and Mid-Day Meals (37) exceeds Present (36). Surfaces both ROLL_MISMATCH (with 1-tap transfer justification note) and MEAL_EXCEEDS_PRESENT.",
+      "input_type": "photo",
+      "sample_image": "samples/register_mismatch.png",
+      "sample_text_input": "",
+      "teacher_profile": {
+        "id": "demo-priya",
+        "full_name": "Priya Sharma",
+        "school_name": "GPS Rampur",
+        "school_udise_code": "09240105402",
+        "class_assigned": "Class 5",
+        "roll_strength": 40,
+        "mdm_toll_free_number": "15544",
+        "language_preference": "en"
+      },
+      "recent_reports": [],
+      "extracted": {
+        "report_date": "2026-12-28",
+        "class_name": "Class 5",
+        "total_present": 36,
+        "total_absent": 3,
+        "boys_present": 19,
+        "girls_present": 17,
+        "mid_day_meal_count": 37,
+        "class_breakdown": [],
+        "absent_students": [
+          {
+            "name": "Mohan",
+            "class_name": "Class 5",
+            "reason": "Family travel"
+          },
+          {
+            "name": "Kavita",
+            "class_name": "Class 5",
+            "reason": "Cold"
+          },
+          {
+            "name": "Deepak",
+            "class_name": "Class 5",
+            "reason": "Not specified"
+          }
+        ],
+        "suggested_discrepancy_note": "1 student transferred; pending removal from official UDISE+ roll register.",
+        "notes": "Register remark: 1 student transferred. Mid-Day Meal count (37) exceeds present count (36) and requires teacher correction."
+      },
+      "expected_flag_codes": [
+        "MEAL_EXCEEDS_PRESENT",
+        "ROLL_MISMATCH"
+      ]
+    },
+    {
+      "id": "hinglish_multigrade",
+      "title": "Hinglish Multigrade Voice / Text Update",
+      "description": "Colloquial Hindi-English classroom update covering both Class 4 and Class 5 in one pass, extracting per-class breakdown, gender split, absent student names with reasons, and reconciled MDM counts.",
+      "input_type": "voice",
+      "sample_image": null,
+      "sample_text_input": "Namaste, aaj 28 December 2026 ko GPS Rampur mein Class 4 aur Class 5 combined liya. Class 4 mein 18 present aur 2 absent hain, 18 bachchon ne mid-day meal khaya. Class 5 mein 19 present aur 1 absent hai, 19 ne khana khaya. Total 37 present — 19 ladke aur 18 ladkiyan — aur 3 absent: Ramesh ko bukhar hai, Sunita aur Ajay aaj nahi aaye. Total 37 MDM meals served.",
+      "teacher_profile": {
+        "id": "demo-priya",
+        "full_name": "Priya Sharma",
+        "school_name": "GPS Rampur",
+        "school_udise_code": "09240105402",
+        "class_assigned": "Class 4 & 5",
+        "roll_strength": 40,
+        "mdm_toll_free_number": "15544",
+        "language_preference": "hi"
+      },
+      "recent_reports": [],
+      "extracted": {
+        "report_date": "2026-12-28",
+        "class_name": "Class 4 & 5",
+        "total_present": 37,
+        "total_absent": 3,
+        "boys_present": 19,
+        "girls_present": 18,
+        "mid_day_meal_count": 37,
+        "class_breakdown": [
+          {
+            "class_name": "Class 4",
+            "present": 18,
+            "absent": 2,
+            "meal_count": 18
+          },
+          {
+            "class_name": "Class 5",
+            "present": 19,
+            "absent": 1,
+            "meal_count": 19
+          }
+        ],
+        "absent_students": [
+          {
+            "name": "Ramesh",
+            "class_name": "Class 4",
+            "reason": "Fever"
+          },
+          {
+            "name": "Sunita",
+            "class_name": "Class 4",
+            "reason": "Absent"
+          },
+          {
+            "name": "Ajay",
+            "class_name": "Class 5",
+            "reason": "Absent"
+          }
+        ],
+        "suggested_discrepancy_note": "",
+        "notes": "Combined multigrade Class 4 & 5 update captured from Hinglish voice/text note."
+      },
+      "expected_flag_codes": []
+    },
+    {
+      "id": "rte_consecutive_absence",
+      "title": "RTE 3-Day Consecutive Absence Alert",
+      "description": "Demonstrates the Right to Education (RTE) dropout-risk welfare check: Ramesh Kumar appears absent on 2026-12-26, 2026-12-27, and 2026-12-28 (3 consecutive distinct report dates), triggering RTE_CONSECUTIVE_ABSENCE.",
+      "input_type": "text",
+      "sample_image": null,
+      "sample_text_input": "GPS Rampur Class 4 & 5 daily update for 2026-12-28: 38 present (20 boys, 18 girls), 2 absent (Ramesh Kumar - absent third day in a row, Pooja - family function). 38 mid-day meals served.",
+      "teacher_profile": {
+        "id": "demo-priya",
+        "full_name": "Priya Sharma",
+        "school_name": "GPS Rampur",
+        "school_udise_code": "09240105402",
+        "class_assigned": "Class 4 & 5",
+        "roll_strength": 40,
+        "mdm_toll_free_number": "15544",
+        "language_preference": "en"
+      },
+      "recent_reports": [
+        {
+          "id": "seed-rte-day-2",
+          "teacher_id": "demo-priya",
+          "report_date": "2026-12-27",
+          "input_type": "text",
+          "extracted_json": {
+            "report_date": "2026-12-27",
+            "class_name": "Class 4 & 5",
+            "total_present": 39,
+            "total_absent": 1,
+            "boys_present": 20,
+            "girls_present": 19,
+            "mid_day_meal_count": 39,
+            "absent_students": [
+              {
+                "name": "Ramesh Kumar",
+                "class_name": "Class 4",
+                "reason": "Absent"
+              }
+            ]
+          }
+        },
+        {
+          "id": "seed-rte-day-1",
+          "teacher_id": "demo-priya",
+          "report_date": "2026-12-26",
+          "input_type": "text",
+          "extracted_json": {
+            "report_date": "2026-12-26",
+            "class_name": "Class 4 & 5",
+            "total_present": 38,
+            "total_absent": 2,
+            "boys_present": 19,
+            "girls_present": 19,
+            "mid_day_meal_count": 38,
+            "absent_students": [
+              {
+                "name": "Ramesh Kumar",
+                "class_name": "Class 4",
+                "reason": "Fever"
+              },
+              {
+                "name": "Sita",
+                "class_name": "Class 5",
+                "reason": "Cold"
+              }
+            ]
+          }
+        }
+      ],
+      "extracted": {
+        "report_date": "2026-12-28",
+        "class_name": "Class 4 & 5",
+        "total_present": 38,
+        "total_absent": 2,
+        "boys_present": 20,
+        "girls_present": 18,
+        "mid_day_meal_count": 38,
+        "class_breakdown": [],
+        "absent_students": [
+          {
+            "name": "Ramesh Kumar",
+            "class_name": "Class 4",
+            "reason": "Absent 3rd consecutive day"
+          },
+          {
+            "name": "Pooja",
+            "class_name": "Class 5",
+            "reason": "Family function"
+          }
+        ],
+        "suggested_discrepancy_note": "",
+        "notes": "Ramesh Kumar absent across 3 consecutive school days; guardian follow-up recommended under RTE norms."
+      },
+      "expected_flag_codes": [
+        "RTE_CONSECUTIVE_ABSENCE"
+      ]
+    }
+  ]
+}
