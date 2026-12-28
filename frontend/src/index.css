@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply transition-colors duration-150;
+  }
+}
+
+.tricolor-bar {
+  background: linear-gradient(
+    90deg,
+    #ea580c 0%,
+    #f97316 33%,
+    #ffffff 33%,
+    #ffffff 66%,
+    #059669 66%,
+    #10b981 100%
+  );
+}
