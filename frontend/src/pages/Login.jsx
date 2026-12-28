@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BookOpenCheck,
   Camera,
@@ -10,7 +10,8 @@ import {
   UserCheck,
 } from "lucide-react";
 import {
-  isSupabaseConfigured,
+  ensureSupabaseReady,
+  isCloudAuthConfigured,
   signInAsDemoTeacher,
   signInWithEmail,
   signUpWithEmail,
@@ -23,6 +24,17 @@ export default function Login({ onAuthenticated }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [cloudAuthEnabled, setCloudAuthEnabled] = useState(() => isCloudAuthConfigured());
+
+  useEffect(() => {
+    let mounted = true;
+    ensureSupabaseReady().then((ready) => {
+      if (mounted) setCloudAuthEnabled(ready);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   async function handleDemoEntry() {
     setError("");
@@ -265,7 +277,7 @@ export default function Login({ onAuthenticated }) {
               </form>
 
               <p className="text-[11px] text-center text-slate-400">
-                {isSupabaseConfigured
+                {cloudAuthEnabled
                   ? "Connected to secure cloud teacher sign-in."
                   : "Running in quick local classroom mode — your profile & confirmed reports stay saved on this device."}
               </p>

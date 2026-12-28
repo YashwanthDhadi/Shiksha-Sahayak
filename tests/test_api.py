@@ -158,3 +158,16 @@ def test_uuid_helper_routes_demo_ids_safely():
     assert _is_uuid("demo-priya") is False
     assert _is_uuid("teacher-local") is False
     assert _is_uuid("550e8400-e29b-41d4-a716-446655440000") is True
+
+
+def test_client_config_exposes_only_public_supabase_fields(tmp_path: Path):
+    client = _make_client(tmp_path)
+    try:
+        res = client.get("/api/client-config")
+        assert res.status_code == 200
+        body = res.json()
+        assert set(body.keys()) == {"supabase_url", "supabase_anon_key"}
+        assert "GEMINI_API_KEY" not in body
+        assert "service_role" not in str(body).lower()
+    finally:
+        app.dependency_overrides.clear()

@@ -1,13 +1,40 @@
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const BUILD_SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
+const BUILD_SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
 
-export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+export let isSupabaseConfigured = Boolean(BUILD_SUPABASE_URL && BUILD_SUPABASE_ANON_KEY);
 
-export const supabase = isSupabaseConfigured
-  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+export let supabase = isSupabaseConfigured
+  ? createClient(BUILD_SUPABASE_URL, BUILD_SUPABASE_ANON_KEY)
   : null;
+
+let _initPromise = null;
+
+export async function ensureSupabaseReady() {
+  if (supabase) {
+    return true;
+  }
+  if (!_initPromise) {
+    _initPromise = fetch(`${API_BASE_URL}/api/client-config`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (cfg?.supabase_url && cfg?.supabase_anon_key) {
+          supabase = createClient(cfg.supabase_url, cfg.supabase_anon_key);
+          isSupabaseConfigured = true;
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false);
+  }
+  return _initPromise;
+}
+
+export function isCloudAuthConfigured() {
+  return Boolean(supabase);
+}
 
 const LOCAL_SESSION_KEY = "shiksha_sahayak_session";
 
@@ -46,6 +73,7 @@ export function getLocalSession() {
 }
 
 export async function getActiveSession() {
+  await ensureSupabaseReady();
   const local = getLocalSession();
   if (local?.teacherId) {
     return local;
@@ -83,6 +111,7 @@ export async function signInWithEmail(email, password) {
     throw new Error("Please enter both your email address and password.");
   }
 
+  await ensureSupabaseReady();
   if (supabase) {
     const { data, error } = await supabase.auth.signInWithPassword({
       email: trimmedEmail,
@@ -117,6 +146,7 @@ export async function signUpWithEmail(email, password, fullName = "") {
     throw new Error("Please enter a valid email and a password of at least 6 characters.");
   }
 
+  await ensureSupabaseReady();
   if (supabase) {
     const { data, error } = await supabase.auth.signUp({
       email: trimmedEmail,

@@ -56,6 +56,16 @@ def health(repo: ReportRepository = Depends(get_repo)) -> dict[str, Any]:
     }
 
 
+@app.get("/api/client-config")
+def client_config() -> dict[str, str]:
+    """Expose only public browser-safe Supabase settings for runtime Cloud Run config."""
+    has_public_supabase = bool(settings.SUPABASE_URL and settings.SUPABASE_ANON_KEY)
+    return {
+        "supabase_url": settings.SUPABASE_URL if has_public_supabase else "",
+        "supabase_anon_key": settings.SUPABASE_ANON_KEY if has_public_supabase else "",
+    }
+
+
 @app.get("/api/profile", response_model=TeacherProfile)
 def get_profile(
     teacher_id: str = "demo-priya",
