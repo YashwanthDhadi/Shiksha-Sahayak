@@ -139,7 +139,7 @@ flowchart TD
 | **FR-15** | Enforce strict tenant isolation so a teacher can only read, create, or manage their own profile, reports, and uploaded files. |
 
 ### 5.2 Non-Functional Requirements
-- **NFR-1 (Simplicity First):** Single FastAPI service + single React SPA; no multi-agent frameworks, message queues, or vector DBs (`CLAUDE.md` compliance).
+- **NFR-1 (Simplicity First):** Single FastAPI service + single React SPA; no multi-agent frameworks, message queues, or vector DBs.
 - **NFR-2 (Latency):** Capture-to-Review extraction completes in **< 10 seconds** on typical register photos and 15–20s voice clips.
 - **NFR-3 (Security):** `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` reside strictly on the backend environment and are never exposed in client bundles or Git.
 - **NFR-4 (Zero-Jargon UX):** Teacher-facing UI uses plain classroom terms (*Roll Strength*, *Meals Served*, *Mismatch Warning*)—never *JSON*, *Payload*, *Function Call*, or *Schema*.
@@ -376,7 +376,6 @@ Shiksha-Sahayak/
 │   └── vite.config.js
 ├── samples/                     # Prepared demo assets (clean register, mismatch sample, voice clip)
 ├── docs/                        # Project documentation & specifications
-│   ├── CLAUDE.md
 │   ├── SRS doc.docx
 │   ├── Implementation-doc.docx
 │   └── SHIKSHA_SAHAYAK_V1_SPEC.md
@@ -401,7 +400,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 
 ## 11. Implementation Phases & Verification Plan
 
-Following `docs/CLAUDE.md` (**Simplicity First, Surgical Changes, Goal-Driven Verification**):
+Guided by **Simplicity First, Surgical Changes, and Goal-Driven Verification**:
 
 1. **Phase 1 — Backend Core, Gemini Extraction & Rules Engine**
    - Install lean Python dependencies into existing `venv/` (`fastapi`, `uvicorn[standard]`, `python-multipart`, `google-genai`, `supabase`, `python-dotenv`, `pytest`, `httpx`).
