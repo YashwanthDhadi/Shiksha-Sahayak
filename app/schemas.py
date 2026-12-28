@@ -1,7 +1,26 @@
 from datetime import date
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+SUPPORTED_LANGUAGES = ("en", "hi", "te", "hinglish", "tenglish")
+
+_LANGUAGE_ALIASES = {
+    "en": "en",
+    "english": "en",
+    "hi": "hi",
+    "hindi": "hi",
+    "hindhi": "hi",
+    "te": "te",
+    "telugu": "te",
+    "hinglish": "hinglish",
+    "hindi-english": "hinglish",
+    "hindi_english": "hinglish",
+    "tenglish": "tenglish",
+    "teluguenglish": "tenglish",
+    "telugu-english": "tenglish",
+    "telugu_english": "tenglish",
+}
 
 
 class ClassBreakdownItem(BaseModel):
@@ -47,6 +66,14 @@ class TeacherProfile(BaseModel):
     roll_strength: int = 40
     mdm_toll_free_number: str = "15544"
     language_preference: str = "en"
+
+    @field_validator("language_preference", mode="before")
+    @classmethod
+    def _normalize_language(cls, value: Any) -> str:
+        if not isinstance(value, str):
+            return "en"
+        key = value.strip().lower().replace(" ", "")
+        return _LANGUAGE_ALIASES.get(key, "en")
 
 
 class ConfirmReportRequest(BaseModel):

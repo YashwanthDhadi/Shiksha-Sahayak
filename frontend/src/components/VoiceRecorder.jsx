@@ -1,21 +1,31 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Mic, Square, Trash2, Upload, Volume2 } from "lucide-react";
 
-const HINGLISH_PROMPTS = [
+const MULTILINGUAL_PROMPTS = [
   {
-    label: "Multigrade Attendance",
+    label: "English",
+    sample:
+      "Today in Class 4 and 5, 38 students are present, 2 absent (Ramesh and Sunita due to fever), and 38 took Mid-Day Meals.",
+  },
+  {
+    label: "Hinglish",
     sample:
       "Aaj Class 4 mein 19 present 1 absent aur Class 5 mein 19 present 1 absent. Total 38 present aur 38 bachchon ne Mid-Day Meal khaya.",
   },
   {
-    label: "Boys & Girls Split",
+    label: "Hindi (हिन्दी)",
     sample:
-      "Class 4 & 5 mein aaj 20 boys aur 18 girls present hain. Ramesh aur Sunita absent hain. Sabhi 38 ne MDM liya.",
+      "आज कक्षा 4 और 5 में कुल 38 बच्चे उपस्थित हैं, 2 अनुपस्थित (रमेश और सुनीता बुखार के कारण) और 38 बच्चों ने मध्याह्न भोजन किया।",
   },
   {
-    label: "Discrepancy / Leave Note",
+    label: "Tenglish (Telugu-English)",
     sample:
-      "Aaj 36 present aur 3 absent hain, ek bachche ka transfer pending hai. Mid-Day Meal 36 bachchon ko serve hua.",
+      "Iroju Class 4 lo 19 present 1 absent, Class 5 lo 19 present 1 absent. Ramesh ki fever valla absent, total 38 mandhi Mid-Day Meal tinnaru.",
+  },
+  {
+    label: "Telugu (తెలుగు)",
+    sample:
+      "ఈరోజు 4వ మరియు 5వ తరగతిలో మొత్తం 38 మంది విద్యార్థులు హాజరయ్యారు, 2 మంది రాలేదు (రమేష్ జ్వరం వల్ల), 38 మంది మధ్యాహ్న భోజనం చేశారు.",
   },
 ];
 
@@ -166,7 +176,7 @@ export default function VoiceRecorder({
             <span className="w-8 h-8 rounded-lg bg-gov-50 text-gov-700 inline-flex items-center justify-center">
               <Mic className="w-4 h-4" />
             </span>
-            Speak in Hinglish, Hindi or English
+            Speak in Telugu, Hindi, English, Hinglish or Tenglish
           </h3>
           <p className="text-xs text-slate-500 mt-1">
             Record a quick 15-second update covering present, absent, meals, and absent student names.
@@ -239,13 +249,13 @@ export default function VoiceRecorder({
         </div>
       )}
 
-      {/* Hinglish Example Prompt Chips */}
+      {/* Multilingual Example Prompt Chips */}
       <div className="pt-1 space-y-2">
         <p className="text-xs font-semibold text-slate-500">
-          Not sure what to say? Tap an example to copy into your written note or read aloud:
+          Not sure what to say? Tap an example in English, Hindi, Telugu, Hinglish, or Tenglish:
         </p>
         <div className="flex flex-wrap gap-2">
-          {HINGLISH_PROMPTS.map((item) => (
+          {MULTILINGUAL_PROMPTS.map((item) => (
             <button
               key={item.label}
               type="button"

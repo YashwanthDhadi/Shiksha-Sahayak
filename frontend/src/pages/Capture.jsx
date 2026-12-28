@@ -24,8 +24,16 @@ const DEMO_SCENARIOS = [
     text: "Aaj GPS Rampur mein Class 4 aur Class 5 mila kar total 38 bachche present hain, 20 boys aur 18 girls. Class 4 mein 19 present aur 1 absent (Ramesh - bukhar). Class 5 mein 19 present aur 1 absent (Sunita - family function). Total 2 absent aur sabhi 38 bachchon ne aaj Mid-Day Meal khaya.",
   },
   {
-    id: "roll-meal-mismatch",
+    id: "tenglish-multigrade",
     badge: "Scenario 2",
+    title: "Telugu / Tenglish Multigrade Update",
+    subtitle: "Telugu-English voice/text • 38 Present, 2 Absent, 38 Meals",
+    accent: "indigo",
+    text: "Iroju GPS Rampur Class 4 lo 19 present 1 absent (Ramesh - jwaram), Class 5 lo 19 present 1 absent (Sunita - fever). Boys 20, girls 18. Mottham 38 mandhi Mid-Day Meal tinnaru.",
+  },
+  {
+    id: "roll-meal-mismatch",
+    badge: "Scenario 3",
     title: "Roll & Meal Mismatch Demo",
     subtitle: "Triggers Roll Strength warning + Meal error + 1-tap Suggested Note",
     accent: "amber",
@@ -33,7 +41,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: "rte-repeat-absence",
-    badge: "Scenario 3",
+    badge: "Scenario 4",
     title: "RTE Repeat Absence Demo",
     subtitle: "Highlights Ramesh absent again for RTE home follow-up tracking",
     accent: "purple",
@@ -143,6 +151,9 @@ export default function Capture({ profile, onExtracted, onOpenSetup }) {
               </span>{" "}
               • {profile?.class_assigned || "Class 4 & 5"}
             </p>
+            <p className="text-xs text-saffron-100/95 font-medium pt-1">
+              Languages supported: English • हिन्दी • తెలుగు • Hinglish • Tenglish
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="rounded-2xl bg-white/15 backdrop-blur px-4 py-2.5 text-center border border-white/15">
@@ -178,16 +189,18 @@ export default function Capture({ profile, onExtracted, onOpenSetup }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {DEMO_SCENARIOS.map((scenario) => {
             const isRunning = loading && activeDemoId === scenario.id;
             const iconMap = {
               emerald: <CheckCircle2 className="w-4 h-4 text-emerald-600" />,
+              indigo: <Sparkles className="w-4 h-4 text-indigo-600" />,
               amber: <AlertTriangle className="w-4 h-4 text-amber-600" />,
               purple: <HeartHandshake className="w-4 h-4 text-purple-600" />,
             };
             const badgeStyle = {
               emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+              indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
               amber: "bg-amber-50 text-amber-700 border-amber-200",
               purple: "bg-purple-50 text-purple-700 border-purple-200",
             }[scenario.accent];
@@ -329,7 +342,7 @@ export default function Capture({ profile, onExtracted, onOpenSetup }) {
             setTextInput(e.target.value);
             setError("");
           }}
-          placeholder="Type in English or Hinglish, e.g., 'Class 4 & 5: 38 present, 2 absent (Ramesh, Sunita), 38 Mid-Day Meals served today.'"
+          placeholder="Type in English, Hindi, Telugu, Hinglish, or Tenglish — e.g., 'Iroju Class 4 & 5 lo 38 present, 2 absent (Ramesh, Sunita), 38 Mid-Day Meals.'"
           className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm leading-relaxed focus:border-gov-700 focus:ring-2 focus:ring-gov-100 outline-none"
         />
       </div>

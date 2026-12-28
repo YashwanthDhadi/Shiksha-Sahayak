@@ -17,7 +17,8 @@ RECORD_REPORT_DECLARATION = types.FunctionDeclaration(
     name="record_daily_report",
     description=(
         "Extract structured daily school attendance and mid-day meal report "
-        "from a teacher's register photo, voice note (English/Hindi/Hinglish/regional), or text."
+        "from a teacher's register photo, voice note, or text in English, Hindi, "
+        "Telugu, Hinglish (Hindi+English), or Tenglish (Telugu+English)."
     ),
     parameters=types.Schema(
         type=types.Type.OBJECT,
@@ -183,22 +184,38 @@ def extract_report(
     client = _get_client()
     today_iso = date.today().isoformat()
     default_class = teacher_context.class_assigned if teacher_context else "Class 5"
+    preferred_lang = teacher_context.language_preference if teacher_context else "en"
+    lang_labels = {
+        "en": "English",
+        "hi": "Hindi",
+        "te": "Telugu",
+        "hinglish": "Hinglish (Hindi + English)",
+        "tenglish": "Tenglish (Telugu + English)",
+    }
+    lang_hint = lang_labels.get(preferred_lang, "English")
 
     prompt_lines = [
         "You are an AI assistant helping an Indian government-school teacher convert "
-        "a register photo, voice note (English, Hindi, Hinglish, or regional language), "
-        "or typed update into a daily compliance report.",
+        "a register photo, voice note, or typed update into a daily compliance report.",
+        "Supported input languages: English, Hindi (हिन्दी), Telugu (తెలుగు), "
+        "Hinglish (Hindi + English code-switching), and Tenglish / Telugu-English "
+        "(Telugu + English code-switching), in native script, Roman script, or speech.",
+        f"Teacher preferred classroom language: {lang_hint}.",
         f"Fallback context (use ONLY if missing from the input): today's date is {today_iso}, "
         f"default class is '{default_class}'.",
         "Rules:",
         "1. Extract the EXACT numbers shown in the image or spoken/written in the update. "
         "Do NOT adjust or fabricate counts to force numbers to add up.",
-        "2. If multigrade classes are mentioned (e.g., Class 4 and Class 5), populate both "
-        "the overall totals and `class_breakdown`.",
-        "3. If specific absent student names or reasons are mentioned, populate `absent_students`.",
+        "2. If multigrade classes are mentioned (e.g., Class 4 and Class 5, 4వ తరగతి, कक्षा 4), "
+        "populate both the overall totals and `class_breakdown`.",
+        "3. If specific absent student names or reasons are mentioned (in Telugu, Hindi, "
+        "English, Hinglish, or Tenglish), populate `absent_students`.",
         "4. Populate `suggested_discrepancy_note` ONLY if a transfer, leave, or ambiguity "
         "in the input explains a count discrepancy.",
-        "5. Always respond by calling `record_daily_report`.",
+        "5. Output `class_name` (e.g., 'Class 4', 'Class 4 & 5'), student names (transliterated "
+        "to Latin letters), absence reasons, `suggested_discrepancy_note`, and `notes` in "
+        "clear plain English suitable for official UDISE+ / PM-POSHAN portal entry.",
+        "6. Always respond by calling `record_daily_report`.",
     ]
     if text_input.strip():
         prompt_lines.append(f"Teacher typed update:\n{text_input.strip()}")

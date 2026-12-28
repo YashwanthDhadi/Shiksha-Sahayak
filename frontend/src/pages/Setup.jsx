@@ -194,12 +194,18 @@ export default function Setup({ profile, onProfileSaved, onBackToCapture }) {
             <select
               value={form.language_preference}
               onChange={(e) => updateField("language_preference", e.target.value)}
-              className="w-full sm:w-64 min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gov-700 focus:ring-2 focus:ring-gov-100 outline-none"
+              className="w-full sm:w-80 min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gov-700 focus:ring-2 focus:ring-gov-100 outline-none"
             >
-              <option value="en">English / Hinglish</option>
+              <option value="en">English</option>
               <option value="hi">Hindi (हिन्दी)</option>
-              <option value="regional">Regional Vernacular + English</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="hinglish">Hinglish (Hindi + English)</option>
+              <option value="tenglish">Tenglish (Telugu + English)</option>
             </select>
+            <p className="text-xs text-slate-500 mt-1">
+              Voice notes and written updates are accepted in English, Hindi, Telugu, Hinglish, and
+              Tenglish (Telugu-English) regardless of your default selection.
+            </p>
           </div>
 
           {error && (

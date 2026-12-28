@@ -126,3 +126,27 @@ def test_extract_confirm_history_and_teacher_isolation(tmp_path: Path, monkeypat
         assert other_hist.json() == []
     finally:
         app.dependency_overrides.clear()
+
+
+def test_supported_language_preferences_and_normalization(tmp_path: Path):
+    client = _make_client(tmp_path)
+    try:
+        base = client.get("/api/profile", params={"teacher_id": "demo-priya"}).json()
+        cases = [
+            ("en", "en"),
+            ("hi", "hi"),
+            ("te", "te"),
+            ("hinglish", "hinglish"),
+            ("tenglish", "tenglish"),
+            ("teluguenglish", "tenglish"),
+            ("Telugu-English", "tenglish"),
+            ("Hindi", "hi"),
+            ("Telugu", "te"),
+        ]
+        for raw_lang, expected in cases:
+            payload = dict(base, language_preference=raw_lang)
+            res = client.post("/api/profile", json=payload)
+            assert res.status_code == 200
+            assert res.json()["language_preference"] == expected
+    finally:
+        app.dependency_overrides.clear()
