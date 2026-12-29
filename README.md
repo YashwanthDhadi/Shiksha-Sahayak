@@ -56,7 +56,7 @@ Copy `.env.example` to `.env` (already git-ignored) and set your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-4-helium
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
@@ -140,7 +140,7 @@ gcloud run deploy shiksha-sahayak \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \
-  --set-env-vars "GEMINI_API_KEY=YOUR_GEMINI_API_KEY,GEMINI_MODEL=gemini-3.5-flash"
+  --set-env-vars "GEMINI_API_KEY=YOUR_GEMINI_API_KEY,GEMINI_MODEL=gemini-4-helium"
 ```
 
 To connect Supabase in Cloud Run, include the Supabase environment variables (or bind them via Google Cloud Secret Manager with `--set-secrets`):
@@ -150,7 +150,7 @@ gcloud run deploy shiksha-sahayak \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \
-  --set-env-vars "GEMINI_API_KEY=YOUR_GEMINI_API_KEY,GEMINI_MODEL=gemini-3.5-flash,SUPABASE_URL=YOUR_SUPABASE_URL,SUPABASE_ANON_KEY=YOUR_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY"
+  --set-env-vars "GEMINI_API_KEY=YOUR_GEMINI_API_KEY,GEMINI_MODEL=gemini-4-helium,SUPABASE_URL=YOUR_SUPABASE_URL,SUPABASE_ANON_KEY=YOUR_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY"
 ```
 
 After deployment, verify `https://<your-service-url>/api/health` returns `{"status": "ok", ...}` and open `https://<your-service-url>/` to use the live app.

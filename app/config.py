@@ -13,7 +13,7 @@ class Settings:
     """Application settings loaded from environment variables."""
 
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-4-helium").strip() or "gemini-4-helium"
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
     SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "").strip()
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()

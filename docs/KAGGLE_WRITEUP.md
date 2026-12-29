@@ -28,7 +28,7 @@ Meet **Priya Sharma**, a multigrade primary teacher managing Class 4 and Class 5
 
 ### 2. Our Solution: Capture Once. Dispatch Everywhere.
 
-**Shiksha Sahayak** is a **Zero-Re-entry Omnichannel Copilot** built with **Google Gemini (`gemini-3.5-flash`)** that bridges physical classroom reality directly into every reporting channel a teacher uses:
+**Shiksha Sahayak** is a **Zero-Re-entry Omnichannel Copilot** built with **Google Gemini (`gemini-4-helium`)** that bridges physical classroom reality directly into every reporting channel a teacher uses:
 
 1. **Multimodal & 5-Language Capture:** Teachers snap a photo of their handwritten attendance register or rough notebook, speak a 15-second voice note, or type a quick update in **English, Hindi (हिन्दी), Telugu (తెలుగు), Hinglish (Hindi + English), or Tenglish (Telugu + English)**—including single-shot multigrade updates (`Class 4 & 5` in one utterance).
 2. **Structured Gemini Extraction + Deterministic Guardrails:** Gemini extracts counts, gender splits, per-class breakdowns, and absent student names/reasons via **forced Function Calling (`record_daily_report`)**, then a deterministic backend rules engine checks:
@@ -60,7 +60,7 @@ Meet **Priya Sharma**, a multigrade primary teacher managing Class 4 and Class 5
                                      ▼
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                  Python 3.12 + FastAPI Backend (Docker)                    │
-│  • POST /api/extract  ──► Gemini 3.5 Flash (google-genai Function Calling) │
+│  • POST /api/extract  ──► Gemini 4 Helium (google-genai Function Calling) │
 │                       ──► 6-Rule Validator + RTE 3-Day Absence Engine      │
 │  • POST /api/confirm  ──► Supabase Postgres (RLS) + Private Storage Bucket │
 │                       ──► Omnichannel Dispatcher (Portal / SMS / WhatsApp) │
@@ -71,20 +71,20 @@ Meet **Priya Sharma**, a multigrade primary teacher managing Class 4 and Class 5
                    ▼                                   ▼
    ┌───────────────────────────────┐   ┌───────────────────────────────┐
    │  Google Gemini API            │   │  Supabase (BaaS)              │
-   │  • Model: gemini-3.5-flash    │   │  • Email/Password Auth        │
+   │  • Model: gemini-4-helium    │   │  • Email/Password Auth        │
    │  • Multimodal Image + Audio   │   │  • Postgres + Row-Level Sec.  │
    │  • Forced Function Calling    │   │  • Private `uploads` Bucket   │
    └───────────────────────────────┘   └───────────────────────────────┘
 ```
 
 #### Load-Bearing Use of Google Gemini (`app/gemini_client.py`)
-- Uses the official **`google-genai`** Python SDK with **`gemini-3.5-flash`** (temperature `0.1`).
+- Uses the official **`google-genai`** Python SDK with **`gemini-4-helium`** (temperature `0.1`).
 - Enforces **`FunctionCallingConfig(mode="ANY", allowed_function_names=["record_daily_report"])`** so multimodal register photos, audio clips (`audio/webm`, `audio/wav`, `audio/mp3`), and mixed-language text always return validated structured fields (`report_date`, `class_name`, `total_present`, `total_absent`, `boys_present`, `girls_present`, `mid_day_meal_count`, `class_breakdown[]`, `absent_students[]`, `suggested_discrepancy_note`, `notes`).
 - Understands handwritten cursive Indian registers (even crossed-out numbers and mixed English + Telugu script like `జ్వరం` -> `Fever` and `మధ్యాహ్న భోజనం` -> `Mid-Day Meal`) while normalizing output into clean plain English ready for official UDISE+ / PM-POSHAN portal entry.
 - Explicitly instructed **never** to fabricate or adjust counts to force math to add up—ensuring our deterministic validator (`app/validator.py`) catches real discrepancies reliably.
 
 #### Tech Stack
-- **AI:** Google Gemini API (`gemini-3.5-flash` via `google-genai`)
+- **AI:** Google Gemini API (`gemini-4-helium` via `google-genai`)
 - **Backend:** Python 3.12, FastAPI, Uvicorn, Pydantic v2, Pytest (`17/17` automated unit & API tests passing)
 - **Frontend:** React 18, Vite, Tailwind CSS, Lucide Icons, browser `MediaRecorder` API
 - **Database, Auth & Storage:** Supabase (PostgreSQL with Row-Level Security, Supabase Auth, private `uploads` Storage bucket) + automatic local fallback for zero-blocker offline/demo testing
@@ -127,9 +127,9 @@ Meet **Priya Sharma**, a multigrade primary teacher managing Class 4 and Class 5
 
 | Time | What to Show on Screen | What to Say (Voiceover / Captions) |
 | :--- | :--- | :--- |
-| **0:00 – 0:20** | Login screen of Shiksha Sahayak | *"Indian government primary teachers spend 20–30% of their time re-typing paper attendance registers into UDISE+ portals, Mid-Day Meal SMS gateways, and CRC WhatsApp groups. Meet Shiksha Sahayak—a zero-re-entry AI copilot powered by Gemini 3.5 Flash."* |
+| **0:00 – 0:20** | Login screen of Shiksha Sahayak | *"Indian government primary teachers spend 20–30% of their time re-typing paper attendance registers into UDISE+ portals, Mid-Day Meal SMS gateways, and CRC WhatsApp groups. Meet Shiksha Sahayak—a zero-re-entry AI copilot powered by Gemini 4 Helium."* |
 | **0:20 – 0:35** | Click **"Continue as Teacher Priya (Demo)"** → Capture screen | *"Teacher Priya manages a multigrade Class 4 & 5 classroom of 40 students. She can snap a register photo, record a voice note, or type in English, Hindi, Telugu, Hinglish, or Tenglish."* |
-| **0:35 – 1:05** | Upload `samples/candid_2_rough_notebook_mismatch.png` → Click **Extract & Check Report** → Review Screen | *"Watch as we upload a real candid photo of a rough handwritten notebook with a crossed-out meal count and a missing student. Gemini 3.5 Flash extracts every handwritten number via structured function calling—and our rules engine immediately flags both the Mid-Day Meal overflow and the Roll Strength mismatch, offering a 1-tap compliance note for the transferred student. Priya stays in full control, edits the meal count to 36, and taps Confirm."* |
+| **0:35 – 1:05** | Upload `samples/candid_2_rough_notebook_mismatch.png` → Click **Extract & Check Report** → Review Screen | *"Watch as we upload a real candid photo of a rough handwritten notebook with a crossed-out meal count and a missing student. Gemini 4 Helium extracts every handwritten number via structured function calling—and our rules engine immediately flags both the Mid-Day Meal overflow and the Roll Strength mismatch, offering a 1-tap compliance note for the transferred student. Priya stays in full control, edits the meal count to 36, and taps Confirm."* |
 | **1:05 – 1:35** | Dispatch Hub → Click **"⚡ Auto-Fill Government Portal"** → Scroll past MDM SMS & CRC WhatsApp | *"Here's why Priya never has to re-type into government portals again: with one click, our client-side Auto-Filler populates all 14 UDISE+ and PM-POSHAN portal fields in 0.4 seconds without ever storing portal passwords—and generates the exact 15544 MDM toll-free SMS and CRC WhatsApp summary automatically."* |
 | **1:35 – 1:55** | Capture → Upload `samples/candid_4_telugu_mpps_register.png` (or run Scenario 2 Tenglish) → Open **History** tab | *"It seamlessly understands regional languages too—reading handwritten Telugu and Tenglish registers and normalizing everything into clean English portal records, all archived securely in Supabase History with RTE 3-day absence tracking."* |
 | **1:55 – 2:00** | Show GitHub Repo / Architecture banner | *"Shiksha Sahayak: Capture once, dispatch everywhere. Thank you!"* |
