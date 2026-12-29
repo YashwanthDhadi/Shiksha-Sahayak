@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import ROOT_DIR, settings
 from app.dispatcher import build_dispatch_payloads
+from app.face_routes import face_router
 from app.gemini_client import ExtractionError, extract_report
 from app.repository import ReportRepository
 from app.schemas import ConfirmReportRequest, ExtractedReport, TeacherProfile
@@ -204,6 +205,8 @@ def list_reports(
         results.append(record)
     return results
 
+
+app.include_router(face_router)
 
 _FRONTEND_DIST: Path = ROOT_DIR / "frontend" / "dist"
 if _FRONTEND_DIST.is_dir():
