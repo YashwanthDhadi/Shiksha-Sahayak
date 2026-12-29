@@ -14,6 +14,9 @@ class Settings:
 
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-4-helium").strip() or "gemini-4-helium"
+    GEMINI_VISION_MODEL: str = os.getenv("GEMINI_VISION_MODEL", "").strip() or GEMINI_MODEL
+    FACE_MATCH_THRESHOLD: float = float(os.getenv("FACE_MATCH_THRESHOLD", "0.42"))
+    ARCFACE_MODEL_DIR: Path = Path(__file__).resolve().parent / ".arcface_models"
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
     SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "").strip()
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()

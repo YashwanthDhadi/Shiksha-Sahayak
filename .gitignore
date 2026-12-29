@@ -9,6 +9,7 @@ frontend/.env
 
 # Local runtime data
 app/.local_data/
+app/.arcface_models/
 
 # Python cache files
 __pycache__/
