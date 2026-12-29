@@ -6,10 +6,12 @@ import {
   History as HistoryIcon,
   Loader2,
   LogOut,
+  ScanFace,
   Send,
 } from "lucide-react";
 import DispatchHub from "./components/DispatchHub";
 import Capture from "./pages/Capture";
+import FaceAttendanceHub from "./pages/face/FaceAttendanceHub";
 import History from "./pages/History";
 import Login from "./pages/Login";
 import Review from "./pages/Review";
@@ -127,6 +129,7 @@ export default function App() {
 
   const navItems = [
     { id: "capture", label: "Capture", icon: Camera },
+    { id: "face", label: "Face Attendance", icon: ScanFace },
     ...(confirmedState
       ? [{ id: "dispatch", label: "Dispatch Hub", icon: Send }]
       : []),
@@ -242,6 +245,8 @@ export default function App() {
             onOpenSetup={() => setActiveView("setup")}
           />
         )}
+
+        {activeView === "face" && <FaceAttendanceHub profile={profile} />}
 
         {activeView === "review" && extractDraft && (
           <Review
